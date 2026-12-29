@@ -4,13 +4,14 @@ set -e
 echo "==> Setting up Python backend..."
 cd backend
 if [ ! -d ".venv" ]; then
-  python3 -m venv .venv
+  if command -v python3.12 >/dev/null 2>&1; then
+    python3.12 -m venv .venv
+  else
+    python3 -m venv .venv
+  fi
 fi
 source .venv/bin/activate
 pip install -q -r requirements.txt
-
-echo "==> Running end-to-end tests..."
-pytest -v
 
 echo "==> Starting FastAPI backend on http://127.0.0.1:8000 ..."
 uvicorn main:app --reload --host 127.0.0.1 --port 8000 &

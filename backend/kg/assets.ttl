@@ -1,94 +1,372 @@
 @prefix sg: <http://spritegraph.local/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-sg:CityNoirBG a sg:Background ;
-    sg:id "bg_city_noir" ;
-    sg:label "City Noir Skyline" ;
-    sg:category "Background" ;
-    sg:spriteIdle "bg_city_noir.png" ;
-    sg:frameCount 1 ;
-    sg:frameWidth 960 ;
-    sg:frameHeight 540 ;
-    sg:preferredZone sg:FullCanvas ;
-    sg:defaultBehavior sg:Static ;
-    sg:defaultZ 0 .
+# =============================================================================
+# Settings (1920x1080 world, foot-point bounds, perspective & lighting)
+# =============================================================================
 
-sg:OfficeStudioBG a sg:Background ;
-    sg:id "bg_office_studio" ;
-    sg:label "Night Office Studio" ;
-    sg:category "Background" ;
-    sg:spriteIdle "bg_office_studio.png" ;
-    sg:frameCount 1 ;
-    sg:frameWidth 960 ;
-    sg:frameHeight 540 ;
-    sg:preferredZone sg:FullCanvas ;
-    sg:defaultBehavior sg:Static ;
-    sg:defaultZ 0 .
+sg:OfficeSetting a sg:Setting ;
+    sg:id "office" ;
+    sg:label "Sunny Studio" ;
+    sg:category "Setting" ;
+    sg:floorMinY 720 ;
+    sg:floorMaxY 1020 ;
+    sg:horizonY 680 ;
+    sg:skyMinY 80 ;
+    sg:skyMaxY 520 ;
+    sg:farScale 0.82 ;
+    sg:nearScale 1.12 ;
+    sg:lightAngleDeg 35 ;
+    sg:wallColor "#DCE6EF" ;
+    sg:floorColor "#C5D2DF" .
 
-sg:HeroAgent a sg:Character ;
-    sg:id "hero_agent" ;
-    sg:label "Noir Agent (Hero)" ;
+sg:ParkSetting a sg:Setting ;
+    sg:id "park" ;
+    sg:label "Paper Park" ;
+    sg:category "Setting" ;
+    sg:floorMinY 690 ;
+    sg:floorMaxY 1030 ;
+    sg:horizonY 640 ;
+    sg:skyMinY 60 ;
+    sg:skyMaxY 560 ;
+    sg:farScale 0.76 ;
+    sg:nearScale 1.15 ;
+    sg:lightAngleDeg 45 ;
+    sg:wallColor "#CBE5F5" ;
+    sg:floorColor "#9BE3C3" .
+
+sg:CityStreetSetting a sg:Setting ;
+    sg:id "city_street" ;
+    sg:label "Paper Street" ;
+    sg:category "Setting" ;
+    sg:floorMinY 740 ;
+    sg:floorMaxY 1025 ;
+    sg:horizonY 690 ;
+    sg:skyMinY 70 ;
+    sg:skyMaxY 540 ;
+    sg:farScale 0.80 ;
+    sg:nearScale 1.12 ;
+    sg:lightAngleDeg 25 ;
+    sg:wallColor "#B8CBE0" ;
+    sg:floorColor "#7E8FA6" .
+
+# =============================================================================
+# Characters (human + animal)
+# =============================================================================
+
+sg:MiaCharacter a sg:Character ;
+    sg:id "mia" ;
+    sg:label "Mia" ;
     sg:category "Character" ;
-    sg:spriteIdle "hero_idle.png" ;
-    sg:spriteWalk "hero_walk.png" ;
-    sg:spriteWork "hero_work.png" ;
-    sg:spriteTalk "hero_talk.png" ;
-    sg:frameCount 4 ;
-    sg:frameWidth 64 ;
-    sg:frameHeight 96 ;
-    sg:preferredZone sg:Floor ;
-    sg:defaultBehavior sg:AutoWalk ;
-    sg:defaultZ 20 .
+    sg:width 140 ;
+    sg:height 280 ;
+    sg:walkSpeed 380 ;
+    sg:primaryColor "#2B45E8" ;
+    sg:accentColor "#FF5A4F" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
 
-sg:PartnerAgent a sg:Character ;
-    sg:id "partner_agent" ;
-    sg:label "Partner (Amber Tie)" ;
+sg:SamCharacter a sg:Character ;
+    sg:id "sam" ;
+    sg:label "Sam" ;
     sg:category "Character" ;
-    sg:spriteIdle "partner_idle.png" ;
-    sg:spriteWalk "partner_walk.png" ;
-    sg:spriteWork "partner_work.png" ;
-    sg:spriteTalk "partner_talk.png" ;
-    sg:frameCount 4 ;
-    sg:frameWidth 64 ;
-    sg:frameHeight 96 ;
-    sg:preferredZone sg:Floor ;
-    sg:defaultBehavior sg:AutoWalk ;
-    sg:defaultZ 21 .
+    sg:width 148 ;
+    sg:height 295 ;
+    sg:walkSpeed 350 ;
+    sg:primaryColor "#FFD23F" ;
+    sg:accentColor "#17203A" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
 
-sg:PigeonProp a sg:FlyingProp ;
-    sg:id "bird_pigeon" ;
-    sg:label "Sky Pigeon" ;
-    sg:category "FlyingProp" ;
-    sg:spriteIdle "bird_fly.png" ;
-    sg:frameCount 4 ;
-    sg:frameWidth 64 ;
-    sg:frameHeight 48 ;
-    sg:preferredZone sg:Sky ;
-    sg:defaultBehavior sg:SineWaveFlight ;
-    sg:defaultZ 15 .
+sg:PipDog a sg:Animal ;
+    sg:id "pip_dog" ;
+    sg:label "Pip" ;
+    sg:category "Character" ;
+    sg:width 120 ;
+    sg:height 115 ;
+    sg:walkSpeed 440 ;
+    sg:primaryColor "#FF5A4F" ;
+    sg:accentColor "#FFD23F" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Sit, sg:Jump, sg:Dance ;
+    sg:hasInteractionPoint sg:AnimalPetPoint .
 
-sg:OfficeDesk a sg:Furniture ;
-    sg:id "desk_laptop" ;
-    sg:label "Laptop Desk" ;
-    sg:category "Furniture" ;
-    sg:spriteIdle "desk_laptop.png" ;
-    sg:frameCount 1 ;
-    sg:frameWidth 128 ;
-    sg:frameHeight 96 ;
-    sg:preferredZone sg:Floor ;
-    sg:defaultBehavior sg:Static ;
+# Shared Character Interaction Points
+sg:CharWavePoint a sg:InteractionPoint ;
+    sg:id "wave_point" ;
+    sg:affordsAction sg:Wave ;
+    sg:standOffsetX -220 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:interactionRadius 420 .
+
+sg:CharTalkPoint a sg:InteractionPoint ;
+    sg:id "talk_point" ;
+    sg:affordsAction sg:Talk ;
+    sg:standOffsetX -150 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:interactionRadius 260 .
+
+sg:CharGivePoint a sg:InteractionPoint ;
+    sg:id "give_point" ;
+    sg:affordsAction sg:Give ;
+    sg:standOffsetX -120 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:handOffsetX 55 ;
+    sg:handOffsetY -140 ;
+    sg:interactionRadius 220 .
+
+sg:AnimalPetPoint a sg:InteractionPoint ;
+    sg:id "pet_point" ;
+    sg:affordsAction sg:Pet ;
+    sg:standOffsetX -105 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:handOffsetX 45 ;
+    sg:handOffsetY -75 ;
+    sg:interactionRadius 200 .
+
+# =============================================================================
+# Props covering all 15+ required interactions
+# =============================================================================
+
+# 1. Work at a desk + Put down on desk
+sg:DeskProp a sg:Prop ;
+    sg:id "desk" ;
+    sg:label "Desk" ;
+    sg:category "Prop" ;
+    sg:width 260 ;
+    sg:height 175 ;
+    sg:primaryColor "#2B45E8" ;
+    sg:accentColor "#E9EEF2" ;
+    sg:hasInteractionPoint sg:DeskWorkPoint, sg:DeskPutDownPoint .
+
+sg:DeskWorkPoint a sg:InteractionPoint ;
+    sg:id "desk_work" ;
     sg:affordsAction sg:Work ;
-    sg:interactionRadius 115 ;
-    sg:defaultZ 12 .
+    sg:standOffsetX -135 ;
+    sg:standOffsetY 8 ;
+    sg:facing "right" ;
+    sg:handOffsetX 65 ;
+    sg:handOffsetY -115 ;
+    sg:interactionRadius 240 .
 
-sg:StreetLamp a sg:Furniture ;
-    sg:id "prop_streetlamp" ;
-    sg:label "Street Lamp" ;
-    sg:category "Furniture" ;
-    sg:spriteIdle "prop_streetlamp.png" ;
-    sg:frameCount 1 ;
-    sg:frameWidth 64 ;
-    sg:frameHeight 140 ;
-    sg:preferredZone sg:Floor ;
-    sg:defaultBehavior sg:Static ;
-    sg:defaultZ 11 .
+sg:DeskPutDownPoint a sg:InteractionPoint ;
+    sg:id "desk_put_down" ;
+    sg:affordsAction sg:PutDown ;
+    sg:standOffsetX -125 ;
+    sg:standOffsetY 10 ;
+    sg:facing "right" ;
+    sg:handOffsetX 55 ;
+    sg:handOffsetY -125 ;
+    sg:interactionRadius 220 .
+
+# 2. Sit on a chair / sofa
+sg:ChairProp a sg:Prop ;
+    sg:id "chair" ;
+    sg:label "Chair" ;
+    sg:category "Prop" ;
+    sg:width 135 ;
+    sg:height 170 ;
+    sg:primaryColor "#FFD23F" ;
+    sg:accentColor "#17203A" ;
+    sg:hasInteractionPoint sg:ChairSitPoint .
+
+sg:ChairSitPoint a sg:InteractionPoint ;
+    sg:id "chair_sit" ;
+    sg:affordsAction sg:Sit ;
+    sg:standOffsetX 0 ;
+    sg:standOffsetY 6 ;
+    sg:seatOffsetX 0 ;
+    sg:seatOffsetY -68 ;
+    sg:facing "right" ;
+    sg:interactionRadius 190 .
+
+sg:SofaProp a sg:Prop ;
+    sg:id "sofa" ;
+    sg:label "Sofa" ;
+    sg:category "Prop" ;
+    sg:width 300 ;
+    sg:height 175 ;
+    sg:primaryColor "#9BE3C3" ;
+    sg:accentColor "#17203A" ;
+    sg:hasInteractionPoint sg:SofaSitPoint .
+
+sg:SofaSitPoint a sg:InteractionPoint ;
+    sg:id "sofa_sit" ;
+    sg:affordsAction sg:Sit ;
+    sg:standOffsetX -40 ;
+    sg:standOffsetY 8 ;
+    sg:seatOffsetX -40 ;
+    sg:seatOffsetY -68 ;
+    sg:facing "right" ;
+    sg:interactionRadius 240 .
+
+# 3 & 4. Open a door and leave + Knock on door
+sg:DoorProp a sg:Prop ;
+    sg:id "door" ;
+    sg:label "Door" ;
+    sg:category "Prop" ;
+    sg:width 170 ;
+    sg:height 330 ;
+    sg:primaryColor "#FF5A4F" ;
+    sg:accentColor "#FFD23F" ;
+    sg:hasInteractionPoint sg:DoorLeavePoint, sg:DoorKnockPoint .
+
+sg:DoorLeavePoint a sg:InteractionPoint ;
+    sg:id "door_leave" ;
+    sg:affordsAction sg:Leave ;
+    sg:standOffsetX -95 ;
+    sg:standOffsetY 10 ;
+    sg:facing "right" ;
+    sg:interactionRadius 220 .
+
+sg:DoorKnockPoint a sg:InteractionPoint ;
+    sg:id "door_knock" ;
+    sg:affordsAction sg:Knock ;
+    sg:standOffsetX -105 ;
+    sg:standOffsetY 10 ;
+    sg:facing "right" ;
+    sg:handOffsetX 60 ;
+    sg:handOffsetY -170 ;
+    sg:interactionRadius 220 .
+
+# 5 & 9. Pick up & Drink a cup
+sg:CupProp a sg:Prop ;
+    sg:id "cup" ;
+    sg:label "Mug" ;
+    sg:category "Prop" ;
+    sg:width 54 ;
+    sg:height 60 ;
+    sg:primaryColor "#FF5A4F" ;
+    sg:accentColor "#E9EEF2" ;
+    sg:hasInteractionPoint sg:CupPickUpPoint, sg:CupDrinkPoint .
+
+sg:CupPickUpPoint a sg:InteractionPoint ;
+    sg:id "cup_pick_up" ;
+    sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -75 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:handOffsetX 40 ;
+    sg:handOffsetY -110 ;
+    sg:interactionRadius 170 .
+
+sg:CupDrinkPoint a sg:InteractionPoint ;
+    sg:id "cup_drink" ;
+    sg:affordsAction sg:Drink ;
+    sg:standOffsetX -75 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:handOffsetX 35 ;
+    sg:handOffsetY -195 ;
+    sg:interactionRadius 170 .
+
+# 10. Pick up & Read a book
+sg:BookProp a sg:Prop ;
+    sg:id "book" ;
+    sg:label "Book" ;
+    sg:category "Prop" ;
+    sg:width 76 ;
+    sg:height 62 ;
+    sg:primaryColor "#2B45E8" ;
+    sg:accentColor "#FFD23F" ;
+    sg:hasInteractionPoint sg:BookReadPoint, sg:BookPickUpPoint .
+
+sg:BookReadPoint a sg:InteractionPoint ;
+    sg:id "book_read" ;
+    sg:affordsAction sg:Read ;
+    sg:standOffsetX -85 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:handOffsetX 45 ;
+    sg:handOffsetY -150 ;
+    sg:interactionRadius 180 .
+
+sg:BookPickUpPoint a sg:InteractionPoint ;
+    sg:id "book_pick_up" ;
+    sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -85 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:interactionRadius 180 .
+
+# 8. Kick a ball
+sg:BallProp a sg:Prop ;
+    sg:id "ball" ;
+    sg:label "Ball" ;
+    sg:category "Prop" ;
+    sg:width 64 ;
+    sg:height 64 ;
+    sg:primaryColor "#FFD23F" ;
+    sg:accentColor "#FF5A4F" ;
+    sg:hasInteractionPoint sg:BallKickPoint, sg:BallPickUpPoint .
+
+sg:BallKickPoint a sg:InteractionPoint ;
+    sg:id "ball_kick" ;
+    sg:affordsAction sg:Kick ;
+    sg:standOffsetX -72 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:interactionRadius 180 .
+
+sg:BallPickUpPoint a sg:InteractionPoint ;
+    sg:id "ball_pick_up" ;
+    sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -72 ;
+    sg:standOffsetY 0 ;
+    sg:facing "right" ;
+    sg:interactionRadius 180 .
+
+# 11. Switch a lamp on or off
+sg:LampProp a sg:Prop ;
+    sg:id "lamp" ;
+    sg:label "Lamp" ;
+    sg:category "Prop" ;
+    sg:width 95 ;
+    sg:height 265 ;
+    sg:primaryColor "#FFD23F" ;
+    sg:accentColor "#17203A" ;
+    sg:hasInteractionPoint sg:LampSwitchPoint .
+
+sg:LampSwitchPoint a sg:InteractionPoint ;
+    sg:id "lamp_switch" ;
+    sg:affordsAction sg:SwitchLamp ;
+    sg:standOffsetX -95 ;
+    sg:standOffsetY 4 ;
+    sg:facing "right" ;
+    sg:handOffsetX 55 ;
+    sg:handOffsetY -165 ;
+    sg:interactionRadius 200 .
+
+# 12. Ride a bike
+sg:BikeProp a sg:Prop ;
+    sg:id "bike" ;
+    sg:label "Bike" ;
+    sg:category "Prop" ;
+    sg:width 210 ;
+    sg:height 145 ;
+    sg:primaryColor "#FF5A4F" ;
+    sg:accentColor "#17203A" ;
+    sg:hasInteractionPoint sg:BikeRidePoint .
+
+sg:BikeRidePoint a sg:InteractionPoint ;
+    sg:id "bike_ride" ;
+    sg:affordsAction sg:Ride ;
+    sg:standOffsetX 0 ;
+    sg:standOffsetY 0 ;
+    sg:seatOffsetX -10 ;
+    sg:seatOffsetY -95 ;
+    sg:facing "right" ;
+    sg:interactionRadius 210 .
+
+# Airborne prop (sky bounds)
+sg:PaperBirdProp a sg:FlyingProp ;
+    sg:id "paper_bird" ;
+    sg:label "Paper Bird" ;
+    sg:category "FlyingProp" ;
+    sg:width 96 ;
+    sg:height 72 ;
+    sg:primaryColor "#E9EEF2" ;
+    sg:accentColor "#2B45E8" .

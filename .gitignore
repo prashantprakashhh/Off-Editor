@@ -1,0 +1,37 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.tsbuildinfo
+
+# Runtime generated data & exports
+backend/exports/*
+!backend/exports/.gitkeep
+backend/assets/audio/*
+!backend/assets/audio/.gitkeep
+backend/assets/custom/*
+!backend/assets/custom/.gitkeep
+backend/kg/user_assets.ttl
+
+# Test / browser artifacts
+test-results/
+playwright-report/
+docs/screenshots/
