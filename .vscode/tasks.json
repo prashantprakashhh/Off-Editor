@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Setup Backend (venv + pip)",
+      "type": "shell",
+      "command": "cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+      "windows": {
+        "command": "cd backend && python -m venv .venv && .venv\\Scripts\\pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Setup Frontend (npm install)",
+      "type": "shell",
+      "command": "cd frontend && npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Run Backend Server (FastAPI :8000)",
+      "type": "shell",
+      "command": "cd backend && .venv/bin/uvicorn main:app --reload --host 127.0.0.1 --port 8000",
+      "windows": {
+        "command": "cd backend && .venv\\Scripts\\uvicorn main:app --reload --host 127.0.0.1 --port 8000"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Run Frontend Dev Server (Vite :5173)",
+      "type": "shell",
+      "command": "cd frontend && npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Launch SpriteGraph Studio (Backend + Frontend)",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "3. Run Backend Server (FastAPI :8000)",
+        "4. Run Frontend Dev Server (Vite :5173)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Backend Tests (pytest)",
+      "type": "shell",
+      "command": "cd backend && .venv/bin/pytest -v",
+      "windows": {
+        "command": "cd backend && .venv\\Scripts\\pytest -v"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

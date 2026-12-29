@@ -1,0 +1,94 @@
+@prefix sg: <http://spritegraph.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sg:CityNoirBG a sg:Background ;
+    sg:id "bg_city_noir" ;
+    sg:label "City Noir Skyline" ;
+    sg:category "Background" ;
+    sg:spriteIdle "bg_city_noir.png" ;
+    sg:frameCount 1 ;
+    sg:frameWidth 960 ;
+    sg:frameHeight 540 ;
+    sg:preferredZone sg:FullCanvas ;
+    sg:defaultBehavior sg:Static ;
+    sg:defaultZ 0 .
+
+sg:OfficeStudioBG a sg:Background ;
+    sg:id "bg_office_studio" ;
+    sg:label "Night Office Studio" ;
+    sg:category "Background" ;
+    sg:spriteIdle "bg_office_studio.png" ;
+    sg:frameCount 1 ;
+    sg:frameWidth 960 ;
+    sg:frameHeight 540 ;
+    sg:preferredZone sg:FullCanvas ;
+    sg:defaultBehavior sg:Static ;
+    sg:defaultZ 0 .
+
+sg:HeroAgent a sg:Character ;
+    sg:id "hero_agent" ;
+    sg:label "Noir Agent (Hero)" ;
+    sg:category "Character" ;
+    sg:spriteIdle "hero_idle.png" ;
+    sg:spriteWalk "hero_walk.png" ;
+    sg:spriteWork "hero_work.png" ;
+    sg:spriteTalk "hero_talk.png" ;
+    sg:frameCount 4 ;
+    sg:frameWidth 64 ;
+    sg:frameHeight 96 ;
+    sg:preferredZone sg:Floor ;
+    sg:defaultBehavior sg:AutoWalk ;
+    sg:defaultZ 20 .
+
+sg:PartnerAgent a sg:Character ;
+    sg:id "partner_agent" ;
+    sg:label "Partner (Amber Tie)" ;
+    sg:category "Character" ;
+    sg:spriteIdle "partner_idle.png" ;
+    sg:spriteWalk "partner_walk.png" ;
+    sg:spriteWork "partner_work.png" ;
+    sg:spriteTalk "partner_talk.png" ;
+    sg:frameCount 4 ;
+    sg:frameWidth 64 ;
+    sg:frameHeight 96 ;
+    sg:preferredZone sg:Floor ;
+    sg:defaultBehavior sg:AutoWalk ;
+    sg:defaultZ 21 .
+
+sg:PigeonProp a sg:FlyingProp ;
+    sg:id "bird_pigeon" ;
+    sg:label "Sky Pigeon" ;
+    sg:category "FlyingProp" ;
+    sg:spriteIdle "bird_fly.png" ;
+    sg:frameCount 4 ;
+    sg:frameWidth 64 ;
+    sg:frameHeight 48 ;
+    sg:preferredZone sg:Sky ;
+    sg:defaultBehavior sg:SineWaveFlight ;
+    sg:defaultZ 15 .
+
+sg:OfficeDesk a sg:Furniture ;
+    sg:id "desk_laptop" ;
+    sg:label "Laptop Desk" ;
+    sg:category "Furniture" ;
+    sg:spriteIdle "desk_laptop.png" ;
+    sg:frameCount 1 ;
+    sg:frameWidth 128 ;
+    sg:frameHeight 96 ;
+    sg:preferredZone sg:Floor ;
+    sg:defaultBehavior sg:Static ;
+    sg:affordsAction sg:Work ;
+    sg:interactionRadius 115 ;
+    sg:defaultZ 12 .
+
+sg:StreetLamp a sg:Furniture ;
+    sg:id "prop_streetlamp" ;
+    sg:label "Street Lamp" ;
+    sg:category "Furniture" ;
+    sg:spriteIdle "prop_streetlamp.png" ;
+    sg:frameCount 1 ;
+    sg:frameWidth 64 ;
+    sg:frameHeight 140 ;
+    sg:preferredZone sg:Floor ;
+    sg:defaultBehavior sg:Static ;
+    sg:defaultZ 11 .

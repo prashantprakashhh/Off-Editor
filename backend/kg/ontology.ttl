@@ -1,0 +1,46 @@
+@prefix sg: <http://spritegraph.local/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sg:Asset a owl:Class ;
+    rdfs:label "2D Visual Asset" .
+
+sg:Background a owl:Class ;
+    rdfs:subClassOf sg:Asset ;
+    rdfs:label "Scene Background" .
+
+sg:GroundedEntity a owl:Class ;
+    rdfs:subClassOf sg:Asset ;
+    rdfs:label "Grounded Entity" .
+
+sg:Character a owl:Class ;
+    rdfs:subClassOf sg:GroundedEntity ;
+    rdfs:label "Animated Character" .
+
+sg:Furniture a owl:Class ;
+    rdfs:subClassOf sg:GroundedEntity ;
+    rdfs:label "Interactive Furniture Prop" .
+
+sg:FlyingProp a owl:Class ;
+    rdfs:subClassOf sg:Asset ;
+    rdfs:label "Airborne Ambient Prop" .
+
+# Spatial Zones
+sg:Zone a owl:Class .
+sg:Sky a sg:Zone ; sg:minY 20 ; sg:maxY 260 ; sg:defaultY 110 ; sg:defaultZ 15 .
+sg:Floor a sg:Zone ; sg:minY 330 ; sg:maxY 465 ; sg:defaultY 405 ; sg:defaultZ 12 .
+sg:FullCanvas a sg:Zone ; sg:minY 0 ; sg:maxY 0 ; sg:defaultY 0 ; sg:defaultZ 0 .
+
+# Behaviors
+sg:Behavior a owl:Class .
+sg:Static a sg:Behavior .
+sg:AutoWalk a sg:Behavior .
+sg:SineWaveFlight a sg:Behavior .
+
+# Affordances / Actions
+sg:Action a owl:Class .
+sg:Work a sg:Action .
+sg:Talk a sg:Action .
+sg:Walk a sg:Action .
+sg:Idle a sg:Action .

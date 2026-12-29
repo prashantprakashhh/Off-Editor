@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sg: <http://spritegraph.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sg:GroundedEntityShape a sh:NodeShape ;
+    sh:targetClass sg:GroundedEntity ;
+    sh:property [
+        sh:path sg:posY ;
+        sh:minInclusive 300 ;
+        sh:maxInclusive 490 ;
+        sh:message "Grounded entities (Characters & Furniture) must stay on the Floor zone (Y between 300 and 490)." ;
+    ] .
+
+sg:FlyingPropShape a sh:NodeShape ;
+    sh:targetClass sg:FlyingProp ;
+    sh:property [
+        sh:path sg:posY ;
+        sh:minInclusive 10 ;
+        sh:maxInclusive 290 ;
+        sh:message "Flying props (Birds) must stay in the Sky zone (Y between 10 and 290)." ;
+    ] .
+
+sg:SceneDurationShape a sh:NodeShape ;
+    sh:targetClass sg:Scene ;
+    sh:property [
+        sh:path sg:duration ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 60 ;
+        sh:message "Scene duration must be between 1 and 60 seconds." ;
+    ] .
