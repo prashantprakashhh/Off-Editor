@@ -1,4 +1,4 @@
-# SpriteGraph Studio v1.0 — Offline KG-Powered 2D Video Editor
+# SpriteGraph Studio v1.0 - Offline KG-Powered 2D Video Editor
 
 An offline, zero-AI, drag-and-drop 2D sprite animation studio powered by a local **Knowledge Graph (RDF/OWL + SPARQL + SHACL)**, **React + HTML5 Canvas**, and **Python + FFmpeg**.
 
