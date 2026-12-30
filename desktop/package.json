@@ -1,0 +1,53 @@
+{
+  "name": "spritegraph-studio-desktop",
+  "version": "2.0.0",
+  "description": "Make a cartoon in 5 minutes. No drawing, no AI, nothing leaves your computer.",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack:mac": "electron-builder --mac",
+    "pack:win": "electron-builder --win",
+    "pack:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.spritegraph.studio",
+    "productName": "SpriteGraph Studio",
+    "directories": {
+      "output": "dist-installers"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "../frontend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": ["**/*"]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.video",
+      "target": ["dmg", "zip"],
+      "hardenedRuntime": true
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "target": ["AppImage"]
+    }
+  }
+}

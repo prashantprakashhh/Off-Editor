@@ -1,21 +1,27 @@
-# SpriteGraph Studio v1.0 - Offline KG-Powered 2D Video Editor
+# SpriteGraph Studio
 
-An offline, zero-AI, drag-and-drop 2D sprite animation studio powered by a local **Knowledge Graph (RDF/OWL + SPARQL + SHACL)**, **React + HTML5 Canvas**, and **Python + FFmpeg**.
+**Make a cartoon in 5 minutes. No drawing, no AI, nothing leaves your computer.**
 
-## Open in VS Code & Run
-1. Unzip `spritegraph-studio-final.zip` and open the `spritegraph-studio-final` folder in **VS Code**.
-2. Open the VS Code integrated terminal (`Ctrl + ~`) and run:
-   - **macOS / Linux:** `chmod +x start.sh && ./start.sh`
-   - **Windows:** `start.bat`
-3. Or use VS Code Tasks (`Cmd/Ctrl + Shift + P` → **Tasks: Run Task**):
-   - Run `1. Setup Backend (venv + pip)` and `2. Setup Frontend (npm install)` once.
-   - Then press `Cmd/Ctrl + Shift + B` to run **Launch SpriteGraph Studio (Backend + Frontend)** in parallel.
-4. Open **http://localhost:5173** in your browser.
+SpriteGraph Studio turns your screen into a tiny cut-paper theatre. Drop characters onto the stage, tap them to see what they can do, or type a simple sentence like `Mia walks to the desk` — and export a ready-to-share video right on your computer.
 
-## What's Inside
-- **True Drag-and-Drop onto Canvas:** Drag sprites from the KG Asset Library onto exact coordinates on the 16:9 stage. The Knowledge Graph snaps Birds to the `Sky` zone (`SineWaveFlight`) and Characters/Furniture to the `Floor` zone (`AutoWalk`).
-- **Upload Your Own Sprites:** Upload any horizontal PNG sprite sheet in the left panel; the backend automatically calculates frame dimensions and persists new RDF triples to `backend/kg/assets.ttl`.
-- **Offline Voice & Lip-Sync:** Upload a `.wav`, `.ogg`, or `.mp3` voice track. Uses **Rhubarb Lip Sync** if installed, or a built-in pure-Python amplitude analyzer to trigger `talk` frames automatically and mux audio into the exported MP4.
-- **Object Affordances:** Walk a character near the `Laptop Desk` to automatically trigger the `Work` affordance.
-- **SHACL Scene Linter:** Validates gravity (`GroundedEntity` on Floor), sky bounds (`FlyingProp` in Sky), and duration before exporting.
-- **FFmpeg Video Export:** Pipes rendered 24 FPS frames + audio into `ffmpeg` for `.mp4` output (with automatic `.gif` fallback if FFmpeg is not on your PATH).
+## What you can do
+- **Start with a story:** First launch opens *Mia's big idea*, ready to play and remix.
+- **Pop-up stage & Toy box:** Choose from 10 characters, 15 places, and 40 props — or drop in your own pictures.
+- **Tap to act:** Tap any character to open their verb wheel. Near a desk, *Work* appears; near a chair, *Sit* appears; near a friend, *Wave* and *Talk* appear.
+- **Just type it:** Press `+` and write sentences like:
+  - `Mia walks to the desk`
+  - `Mia works for 2 seconds`
+  - `Sam says "Lunch?"`
+  - `Mia and Sam leave`
+- **Voices & music:** Record your own voice right inside the app, pick a speech bubble style, and add cheerful background music.
+- **Set the mood:** Drag the sun dial on the left to move from bright noon to starry night.
+- **Share anywhere:** Click **Make my video** to save a wide (16:9), tall (9:16), or square (1:1) movie or looping GIF.
+
+## Quick start
+1. **macOS / Linux:** run `./start.sh`
+2. **Windows:** double-click `start.bat`
+3. Open **http://127.0.0.1:5173** in your browser.
+
+Everything stays 100% offline on your computer — no accounts, no sign-in, no uploads to any cloud.
+
+For developer setup, testing, and building desktop installers, see [docs/DEVELOPING.md](docs/DEVELOPING.md).

@@ -178,6 +178,7 @@ export function compile(project: Project, rules: RulesBundle): CompiledStory {
           startTime: cursor,
           endTime: cursor + dur,
           text,
+          bubbleStyle: beat.bubbleStyle,
           cues,
           audioFilename: beat.audio?.filename,
         });
@@ -348,6 +349,7 @@ export function compile(project: Project, rules: RulesBundle): CompiledStory {
       sceneId: scene.id,
       setting,
       timeOfDay: scene.timeOfDay,
+      transition: scene.transition,
       startTime: globalCursor,
       endTime: globalCursor + sceneDuration,
       actors: scene.actors,

@@ -1,71 +1,30 @@
 # SpriteGraph Studio v2 — Progress
 
-## Run 1: Phases 0, 1, 2
+## Run 1: Phases 0, 1, 2 (committed at `0ed0502`)
+- [x] Phase 0: Setup, `.gitignore`, docs, plan, failing tests for all 8 main bugs
+- [x] Phase 1: Safe backend (separate `user_assets.ttl`, atomic rdflib writes, UUIDs, decoded image/audio validation, FFmpeg audio padding & streaming, CORS/Origin/path-traversal security)
+- [x] Phase 2: Pure strict-TypeScript scene engine (`compile`, `evaluate`, `draw`, `hitTest`), v2 project format, richer KG (`/api/rules`, `/api/validate`, 15+ interactions), undo/redo/autosave store, Web Worker + WebSocket streamed FFmpeg export
 
-### Phase 0: Setup
-- [x] Read all v1 source files and `BUILD_PROMPT.md`
-- [x] Confirm clean v1 baseline commit on `main`
-- [x] Add `.gitignore`, `docs/BRIEF.md`, `AGENTS.md`, `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/PLAN.md`
-- [x] Install backend venv & frontend dependencies; verify v1 tests pass (5/5 passed)
-- [x] Launch v1 app in real browser and capture baseline screenshot (`docs/screenshots/phase0-v1-baseline.png`)
-- [x] Write failing tests reproducing all 8 main bugs from Section 3 (`backend/tests/test_v1_bugs.py`, `frontend/tests/v1_browser_bugs.mjs`)
-
-### Phase 1: Safe (Backend Hardening)
-- [x] Separate `user_assets.ttl` with `rdflib` serialization and atomic writes (Bug 4)
-- [x] UUID-based custom asset IDs; support duplicate & non-Latin/emoji names (Bug 5)
-- [x] Validate image uploads by decoding, enforce size/dimension limits, no stray files on failure
-- [x] Validate audio uploads, convert to WAV via FFmpeg, Rhubarb / multi-shape RMS lip-sync
-- [x] Fix FFmpeg export with short/long audio (`-af apad -t <duration>`) and streaming frames without RAM bloat (Bugs 1 & 6)
-- [x] Security: bind `127.0.0.1`, restrict CORS/Origin, block path traversal in `audioFile`
-- [x] Fix missing `endX` 500, align floor limits in ontology/shapes, fix float duration validation
-- [x] Isolate tests with `tmp_path`; decouple `start.sh`/`start.bat` from running pytest
-- [x] Run backend tests (16/16 passed) + browser check (0 pageErrors) + screenshot (`docs/screenshots/phase1-safe.png`)
-
-### Phase 2: Engine (Pure TS Scene Engine, Richer KG, Streamed Export)
-- [x] Upgrade KG ontology, assets, shapes with 1920×1080 foot-point rules, settings, perspective, light, and ≥15 interactions
-- [x] Serve compact JSON rules bundle at `GET /api/rules` and full SHACL validation at `POST /api/validate`
-- [x] Migrate frontend to strict TypeScript (`tsc --noEmit` 0 errors) + Vitest (7/7 passed)
-- [x] Build pure TS scene engine (`compile`, `evaluate`, `draw`, `hitTest`) with v2 versioned JSON schema + v1 migration
-- [x] Build undo/redo + localStorage autosave + project file save/load store (Bug 8)
-- [x] Separate body & mouth channels (Bug 3), foot-point positioning, perspective depth/scale, accurate mid-scene `hitTest` (Bug 7), drag keeps position (Bug 2)
-- [x] Build Web Worker + WebSocket streamed FFmpeg export (`WS /api/export/stream`) with backpressure, cancel/cleanup, MP4/GIF, 16:9/9:16/1:1, audio mixing & ducking
-- [x] Remove Python sprite animation copy from `backend/renderer/engine.py`
-- [x] Verify preview vs export pixel-for-pixel match before compression (`0` differing bytes across 5 timestamps)
-- [x] Verify 60s export stays under 500 MB RAM (`test_bug6_60s_streamed_export_stays_under_500mb_ram` passed)
-- [x] Run all backend (13/13) + frontend (7/7) + real Chrome browser tests (0 errors) + screenshots (`docs/screenshots/phase2-engine.png`, `docs/screenshots/phase2-midscene.png`)
-
----
-
-## Run 2: Phases 3, 4, 5
+## Run 2 & 3: Phases 3, 4, 5, 6 & Section 9
 ### Phase 3: Theatre
-- [ ] Cut-paper + risograph UI, stage, toy box, verb wheel, magnetic drops, story ribbon, undo, autosave, first art set (3 chars, 2 settings, 8 props)
+- [x] Cut-paper + two-ink risograph UI (`#E9EEF2`, `#17203A`, `#2B45E8`, `#FF5A4F`, `#FFD23F`, `#9BE3C3`), locally bundled Shantell Sans & Atkinson Hyperlegible fonts, original hand-cut SVG icons, single `strings.ts`, automated forbidden-words scan
+- [x] Pop-up stage unfold animation, Toy box drawer, radial Verb wheel with hover live preview, magnetic drops with ghost preview, Story ribbon (live thumbnails, drag-reorder, stretch, stack toggle, playback bead), zero number boxes
 
 ### Phase 4: Story
-- [ ] Typed sentences (`+` grammar), voices, lip-sync, bubbles, scenes, transitions, music, virtual camera, formats (16:9, 9:16, 1:1)
+- [x] Fixed KG-fed sentence grammar (`sentenceParser.ts`, `+` SentenceBar, autocomplete, 3 closest clickable suggestions, multi-actor `Mia and Sam leave`)
+- [x] In-app one-button voice recording + file upload (`VoiceRecorderModal.tsx`), 8 speech bubble styles, multi-scene tabs + 5 scene transitions, procedural music (`soundSynth.ts`), virtual camera & formats (16:9, 9:16, 1:1)
 
 ### Phase 5: Delight
-- [ ] Full art set (10 chars, 15 settings, 40 props), 6 story templates, sun dial, house lights, opening night, first launch, own pictures, toy box packs
+- [x] Full art set: 10 varied characters (incl. wheelchair user Leo & animals Pip/Mochi), 15 settings, 40 props
+- [x] 6 finished story templates (`templates.ts`), draggable Sun dial, House lights on Play, Opening night curtain reveal, First launch auto-play + 3 contextual hints, Own pictures modal (`+`/`−` strip stepper), Toy box `.sgpack.json` packs
 
----
-
-## Run 3: Phase 6 & Section 9
 ### Phase 6: Ship
-- [ ] Electron desktop app bundling Python service, FFmpeg, Rhubarb; CI workflows; `docs/LICENSES.md`
+- [x] Electron desktop app (`desktop/main.cjs`, `desktop/preload.cjs`, `desktop/package.json`), PyInstaller backend freeze script (`desktop/scripts/bundle-backend.sh`, `backend/run_desktop.py`), CI release workflow for macOS/Windows/Linux (`.github/workflows/release.yml`), and third-party licences (`docs/LICENSES.md`)
+- [ ] Building & code-signing the native `.dmg`/`.exe`/`.AppImage` installers (owner supplies signing certificates; exact steps in `docs/DEVELOPING.md`)
 
 ### Section 9: Final Acceptance Tests
-- [ ] Sample 6-line script works end-to-end and exports
-- [ ] First-time user real-browser test from clean install
-- [ ] All 8+ bugs passing, 20-scene preview=export match, audio lengths, Unicode/duplicate uploads, undo/redo/reload, forbidden words scan, zero external network requests
-- [ ] Design review at 1280×720 and 1920×1080 (2 passes)
-- [ ] Final README, `docs/DEVELOPING.md`, and closing report
-
----
-
-## Files Changed Log
-- **Run 1 (Phases 0, 1, 2):**
-  - Added: `.gitignore`, `AGENTS.md`, `docs/BRIEF.md`, `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/PLAN.md`
-  - Added: `backend/config.py`, `backend/renderer/export_stream.py`, `backend/tests/test_v1_bugs.py`
-  - Updated: `backend/main.py`, `backend/kg/ontology.ttl`, `backend/kg/assets.ttl`, `backend/kg/shapes.ttl`, `backend/kg/engine.py`, `backend/renderer/engine.py`, `backend/tests/test_end_to_end.py`, `start.sh`, `start.bat`
-  - Added: `frontend/tsconfig.json`, `frontend/package-lock.json`, `frontend/src/vite-env.d.ts`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/engine/types.ts`, `frontend/src/engine/schema.ts`, `frontend/src/engine/compiler.ts`, `frontend/src/engine/evaluator.ts`, `frontend/src/engine/renderer.ts`, `frontend/src/engine/hitTest.ts`, `frontend/src/engine/index.ts`, `frontend/src/engine/__tests__/engine.test.ts`, `frontend/src/store/projectStore.ts`, `frontend/src/export/exportWorker.ts`, `frontend/src/export/exportClient.ts`, `frontend/tests/v1_browser_bugs.mjs`, `frontend/tests/phase2_browser_verify.mjs`
-  - Updated: `frontend/index.html`, `frontend/package.json`, `frontend/vite.config.js`, `frontend/src/index.css`
-  - Removed: `frontend/src/App.jsx`, `frontend/src/main.jsx`
+- [x] Sample 6-line script works end-to-end and exports
+- [x] First-time user real-browser test from clean install passed in Chrome
+- [x] All 8+ bugs passing, 20-scene preview=export pixel match (`0` differing bytes), short/equal/long audio lengths, Unicode/duplicate uploads, undo/redo/reload, forbidden-words scan (0 hits), zero external network requests
+- [x] Design review at 1280×720 and 1920×1080 (2 passes: fixed Toy box overlap, House lights topbar dissolve, topbar button wrapping, Verb wheel verification)
+- [x] Updated user-facing `README.md`, `docs/DEVELOPING.md`, and closing report

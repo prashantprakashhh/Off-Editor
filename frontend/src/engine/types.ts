@@ -7,6 +7,16 @@ export type AspectFormat = '16:9' | '9:16' | '1:1';
 export type Facing = 'left' | 'right';
 export type MouthViseme = 'X' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 export type Mood = 'neutral' | 'happy' | 'sad' | 'angry' | 'surprised' | 'thinking';
+export type BubbleStyle =
+  | 'paper'
+  | 'shout'
+  | 'thought'
+  | 'whisper'
+  | 'comic'
+  | 'ribbon'
+  | 'stamp'
+  | 'poster';
+export type SceneTransition = 'pageTurn' | 'curtain' | 'iris' | 'slide' | 'cut';
 
 export type BodyPose =
   | 'idle'
@@ -68,6 +78,7 @@ export interface Beat {
   target?: string;
   to?: Vec2;
   text?: string;
+  bubbleStyle?: BubbleStyle;
   audio?: BeatAudio | null;
   seconds?: number;
   with?: 'previous';
@@ -78,6 +89,7 @@ export interface Scene {
   id: string;
   setting: string;
   timeOfDay: number; // 0 = midnight, 0.5 = noon, 0.7 = golden afternoon, 1 = midnight
+  transition?: SceneTransition;
   actors: Actor[];
   beats: Beat[];
 }
@@ -86,6 +98,7 @@ export interface Project {
   version: 2;
   title: string;
   format: AspectFormat;
+  music?: string | null;
   scenes: Scene[];
 }
 
@@ -187,6 +200,7 @@ export interface MouthSegment {
   startTime: number;
   endTime: number;
   text: string;
+  bubbleStyle?: BubbleStyle;
   cues: LipSyncCue[];
   audioFilename?: string;
 }
@@ -211,6 +225,7 @@ export interface CompiledScene {
   sceneId: string;
   setting: SettingRule;
   timeOfDay: number;
+  transition?: SceneTransition;
   startTime: number;
   endTime: number;
   actors: Actor[];
@@ -244,6 +259,7 @@ export interface ActorFrameState {
   mouthViseme: MouthViseme;
   speaking: boolean;
   speechText: string | null;
+  bubbleStyle?: BubbleStyle;
   mood: Mood;
   visible: boolean;
   primaryColor: string;
@@ -279,6 +295,12 @@ export interface FrameState {
   /** Depth-sorted back-to-front */
   actors: ActorFrameState[];
   selectedActorId?: string | null;
+  /** Optional translucent magnetic-drop ghost preview (never set during export) */
+  ghostActor?: ActorFrameState | null;
+  /** Optional pop-up unfold animation progress 0..1 per actor (never set during export) */
+  unfoldProgress?: Record<string, number>;
+  /** Optional transition progress 0..1 between scenes */
+  transitionOverlay?: { kind: SceneTransition; progress: number } | null;
 }
 
 /** Minimal structural 2D context interface so renderer.ts has zero DOM dependency */

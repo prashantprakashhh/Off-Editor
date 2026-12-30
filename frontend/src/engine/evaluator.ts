@@ -165,10 +165,12 @@ export function evaluate(story: CompiledStory, timeSeconds: number): FrameState 
     let mouthViseme: MouthViseme = 'X';
     let speaking = false;
     let speechText: string | null = null;
+    let bubbleStyle: ActorFrameState['bubbleStyle'] = 'paper';
 
     for (const mseg of mouthSegs) {
       if (localT >= mseg.startTime && localT <= mseg.endTime) {
         speechText = mseg.text || null;
+        bubbleStyle = mseg.bubbleStyle ?? 'paper';
         const relT = localT - mseg.startTime;
         for (const cue of mseg.cues) {
           if (relT >= cue.start && relT <= cue.end) {
@@ -220,6 +222,7 @@ export function evaluate(story: CompiledStory, timeSeconds: number): FrameState 
       mouthViseme,
       speaking,
       speechText,
+      bubbleStyle,
       mood,
       visible,
       primaryColor: asset.primaryColor,
@@ -263,6 +266,15 @@ export function evaluate(story: CompiledStory, timeSeconds: number): FrameState 
   const focusX = focusCount > 0 ? focusXSum / focusCount : story.world.width / 2;
   const camera = computeCamera(story.project.format, story.world.width, story.world.height, focusX);
 
+  // Compute scene transition overlay during first 0.55s of scenes after the first
+  let transitionOverlay: FrameState['transitionOverlay'] = null;
+  if (story.scenes.length > 1 && scene.startTime > 0 && localT < 0.55) {
+    transitionOverlay = {
+      kind: scene.transition ?? 'pageTurn',
+      progress: clamp(localT / 0.55, 0, 1),
+    };
+  }
+
   return {
     time: tClamped,
     sceneId: scene.sceneId,
@@ -273,5 +285,6 @@ export function evaluate(story: CompiledStory, timeSeconds: number): FrameState 
     format: story.project.format,
     camera,
     actors: evaluatedActors,
+    transitionOverlay,
   };
 }

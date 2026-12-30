@@ -1,372 +1,330 @@
 @prefix sg: <http://spritegraph.local/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# =============================================================================
-# Settings (1920x1080 world, foot-point bounds, perspective & lighting)
-# =============================================================================
+# 15 settings (1920x1080 world, foot-point bounds, perspective, light angle)
 
 sg:OfficeSetting a sg:Setting ;
-    sg:id "office" ;
-    sg:label "Sunny Studio" ;
-    sg:category "Setting" ;
-    sg:floorMinY 720 ;
-    sg:floorMaxY 1020 ;
-    sg:horizonY 680 ;
-    sg:skyMinY 80 ;
-    sg:skyMaxY 520 ;
-    sg:farScale 0.82 ;
-    sg:nearScale 1.12 ;
-    sg:lightAngleDeg 35 ;
-    sg:wallColor "#DCE6EF" ;
-    sg:floorColor "#C5D2DF" .
+    sg:id "office" ; sg:label "Sunny Studio" ; sg:category "Setting" ;
+    sg:floorMinY 720 ; sg:floorMaxY 1020 ; sg:horizonY 680 ; sg:skyMinY 80 ; sg:skyMaxY 520 ;
+    sg:farScale 0.82 ; sg:nearScale 1.12 ; sg:lightAngleDeg 35 ;
+    sg:wallColor "#DCE6EF" ; sg:floorColor "#C5D2DF" .
 
 sg:ParkSetting a sg:Setting ;
-    sg:id "park" ;
-    sg:label "Paper Park" ;
-    sg:category "Setting" ;
-    sg:floorMinY 690 ;
-    sg:floorMaxY 1030 ;
-    sg:horizonY 640 ;
-    sg:skyMinY 60 ;
-    sg:skyMaxY 560 ;
-    sg:farScale 0.76 ;
-    sg:nearScale 1.15 ;
-    sg:lightAngleDeg 45 ;
-    sg:wallColor "#CBE5F5" ;
-    sg:floorColor "#9BE3C3" .
+    sg:id "park" ; sg:label "Paper Park" ; sg:category "Setting" ;
+    sg:floorMinY 690 ; sg:floorMaxY 1030 ; sg:horizonY 640 ; sg:skyMinY 60 ; sg:skyMaxY 560 ;
+    sg:farScale 0.76 ; sg:nearScale 1.15 ; sg:lightAngleDeg 45 ;
+    sg:wallColor "#CBE5F5" ; sg:floorColor "#9BE3C3" .
 
 sg:CityStreetSetting a sg:Setting ;
-    sg:id "city_street" ;
-    sg:label "Paper Street" ;
-    sg:category "Setting" ;
-    sg:floorMinY 740 ;
-    sg:floorMaxY 1025 ;
-    sg:horizonY 690 ;
-    sg:skyMinY 70 ;
-    sg:skyMaxY 540 ;
-    sg:farScale 0.80 ;
-    sg:nearScale 1.12 ;
-    sg:lightAngleDeg 25 ;
-    sg:wallColor "#B8CBE0" ;
-    sg:floorColor "#7E8FA6" .
+    sg:id "city_street" ; sg:label "Paper Street" ; sg:category "Setting" ;
+    sg:floorMinY 740 ; sg:floorMaxY 1025 ; sg:horizonY 690 ; sg:skyMinY 70 ; sg:skyMaxY 540 ;
+    sg:farScale 0.80 ; sg:nearScale 1.12 ; sg:lightAngleDeg 25 ;
+    sg:wallColor "#B8CBE0" ; sg:floorColor "#7E8FA6" .
 
-# =============================================================================
-# Characters (human + animal)
-# =============================================================================
+sg:ClassroomSetting a sg:Setting ;
+    sg:id "classroom" ; sg:label "Classroom" ; sg:category "Setting" ;
+    sg:floorMinY 730 ; sg:floorMaxY 1020 ; sg:horizonY 685 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.84 ; sg:nearScale 1.10 ; sg:lightAngleDeg 40 ;
+    sg:wallColor "#EAE4D3" ; sg:floorColor "#D2B893" .
+
+sg:KitchenSetting a sg:Setting ;
+    sg:id "kitchen" ; sg:label "Warm Kitchen" ; sg:category "Setting" ;
+    sg:floorMinY 730 ; sg:floorMaxY 1020 ; sg:horizonY 685 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.84 ; sg:nearScale 1.10 ; sg:lightAngleDeg 30 ;
+    sg:wallColor "#F2E9DF" ; sg:floorColor "#C9D7E3" .
+
+sg:LibrarySetting a sg:Setting ;
+    sg:id "library" ; sg:label "Quiet Library" ; sg:category "Setting" ;
+    sg:floorMinY 730 ; sg:floorMaxY 1020 ; sg:horizonY 685 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.84 ; sg:nearScale 1.10 ; sg:lightAngleDeg 25 ;
+    sg:wallColor "#D6CBB8" ; sg:floorColor "#9C8469" .
+
+sg:BeachSetting a sg:Setting ;
+    sg:id "beach" ; sg:label "Sunny Beach" ; sg:category "Setting" ;
+    sg:floorMinY 710 ; sg:floorMaxY 1030 ; sg:horizonY 650 ; sg:skyMinY 60 ; sg:skyMaxY 560 ;
+    sg:farScale 0.76 ; sg:nearScale 1.14 ; sg:lightAngleDeg 50 ;
+    sg:wallColor "#B8E1F5" ; sg:floorColor "#F4DF9B" .
+
+sg:ForestSetting a sg:Setting ;
+    sg:id "forest" ; sg:label "Pine Woods" ; sg:category "Setting" ;
+    sg:floorMinY 700 ; sg:floorMaxY 1030 ; sg:horizonY 645 ; sg:skyMinY 60 ; sg:skyMaxY 540 ;
+    sg:farScale 0.76 ; sg:nearScale 1.14 ; sg:lightAngleDeg 38 ;
+    sg:wallColor "#B6DFD1" ; sg:floorColor "#6FAF8E" .
+
+sg:SpaceStationSetting a sg:Setting ;
+    sg:id "space_station" ; sg:label "Star Deck" ; sg:category "Setting" ;
+    sg:floorMinY 740 ; sg:floorMaxY 1020 ; sg:horizonY 690 ; sg:skyMinY 60 ; sg:skyMaxY 580 ;
+    sg:farScale 0.82 ; sg:nearScale 1.12 ; sg:lightAngleDeg 20 ;
+    sg:wallColor "#1D2A4D" ; sg:floorColor "#9BA8BE" .
+
+sg:CafeSetting a sg:Setting ;
+    sg:id "cafe" ; sg:label "Corner Cafe" ; sg:category "Setting" ;
+    sg:floorMinY 730 ; sg:floorMaxY 1020 ; sg:horizonY 685 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.82 ; sg:nearScale 1.10 ; sg:lightAngleDeg 35 ;
+    sg:wallColor "#EFE2D2" ; sg:floorColor "#B89A7E" .
+
+sg:TheatreSetting a sg:Setting ;
+    sg:id "stage_theatre" ; sg:label "Red Stage" ; sg:category "Setting" ;
+    sg:floorMinY 740 ; sg:floorMaxY 1020 ; sg:horizonY 695 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.85 ; sg:nearScale 1.12 ; sg:lightAngleDeg 45 ;
+    sg:wallColor "#273357" ; sg:floorColor "#C79C6F" .
+
+sg:BedroomSetting a sg:Setting ;
+    sg:id "bedroom" ; sg:label "Cozy Room" ; sg:category "Setting" ;
+    sg:floorMinY 735 ; sg:floorMaxY 1020 ; sg:horizonY 690 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.84 ; sg:nearScale 1.10 ; sg:lightAngleDeg 30 ;
+    sg:wallColor "#D8E4F0" ; sg:floorColor "#B9C6D6" .
+
+sg:PlaygroundSetting a sg:Setting ;
+    sg:id "playground" ; sg:label "Playground" ; sg:category "Setting" ;
+    sg:floorMinY 700 ; sg:floorMaxY 1030 ; sg:horizonY 645 ; sg:skyMinY 60 ; sg:skyMaxY 550 ;
+    sg:farScale 0.78 ; sg:nearScale 1.14 ; sg:lightAngleDeg 45 ;
+    sg:wallColor "#C5E2F6" ; sg:floorColor "#B9E3C6" .
+
+sg:MuseumSetting a sg:Setting ;
+    sg:id "museum" ; sg:label "Art Hall" ; sg:category "Setting" ;
+    sg:floorMinY 730 ; sg:floorMaxY 1020 ; sg:horizonY 685 ; sg:skyMinY 80 ; sg:skyMaxY 500 ;
+    sg:farScale 0.82 ; sg:nearScale 1.12 ; sg:lightAngleDeg 40 ;
+    sg:wallColor "#E6E9ED" ; sg:floorColor "#C3C9D4" .
+
+sg:RooftopSetting a sg:Setting ;
+    sg:id "rooftop_garden" ; sg:label "Rooftop" ; sg:category "Setting" ;
+    sg:floorMinY 720 ; sg:floorMaxY 1025 ; sg:horizonY 670 ; sg:skyMinY 60 ; sg:skyMaxY 550 ;
+    sg:farScale 0.78 ; sg:nearScale 1.13 ; sg:lightAngleDeg 42 ;
+    sg:wallColor "#C2D8EE" ; sg:floorColor "#9DA9B8" .
+
+# 10 varied characters (ages, body shapes, skin tones, wheelchair user Leo, two animals Pip & Mochi)
 
 sg:MiaCharacter a sg:Character ;
-    sg:id "mia" ;
-    sg:label "Mia" ;
-    sg:category "Character" ;
-    sg:width 140 ;
-    sg:height 280 ;
-    sg:walkSpeed 380 ;
-    sg:primaryColor "#2B45E8" ;
-    sg:accentColor "#FF5A4F" ;
+    sg:id "mia" ; sg:label "Mia" ; sg:category "Character" ;
+    sg:width 140 ; sg:height 280 ; sg:walkSpeed 380 ;
+    sg:primaryColor "#2B45E8" ; sg:accentColor "#FF5A4F" ;
     sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
     sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
 
 sg:SamCharacter a sg:Character ;
-    sg:id "sam" ;
-    sg:label "Sam" ;
-    sg:category "Character" ;
-    sg:width 148 ;
-    sg:height 295 ;
-    sg:walkSpeed 350 ;
-    sg:primaryColor "#FFD23F" ;
-    sg:accentColor "#17203A" ;
+    sg:id "sam" ; sg:label "Sam" ; sg:category "Character" ;
+    sg:width 148 ; sg:height 295 ; sg:walkSpeed 350 ;
+    sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:LeoCharacter a sg:Character ;
+    sg:id "leo" ; sg:label "Leo" ; sg:category "Character" ;
+    sg:width 175 ; sg:height 245 ; sg:walkSpeed 410 ;
+    sg:primaryColor "#9BE3C3" ; sg:accentColor "#2B45E8" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Drink, sg:Read, sg:SwitchLamp, sg:Pet, sg:Wave, sg:Talk, sg:Dance ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:NadiaCharacter a sg:Character ;
+    sg:id "nadia" ; sg:label "Nadia" ; sg:category "Character" ;
+    sg:width 142 ; sg:height 286 ; sg:walkSpeed 360 ;
+    sg:primaryColor "#FF5A4F" ; sg:accentColor "#FFD23F" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:ArthurCharacter a sg:Character ;
+    sg:id "arthur" ; sg:label "Arthur" ; sg:category "Character" ;
+    sg:width 152 ; sg:height 274 ; sg:walkSpeed 290 ;
+    sg:primaryColor "#5C6F94" ; sg:accentColor "#9BE3C3" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Drink, sg:Read, sg:SwitchLamp, sg:Pet, sg:Wave, sg:Talk, sg:Dance ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:TobyCharacter a sg:Character ;
+    sg:id "toby" ; sg:label "Toby" ; sg:category "Character" ;
+    sg:width 118 ; sg:height 215 ; sg:walkSpeed 420 ;
+    sg:primaryColor "#FF8C42" ; sg:accentColor "#2B45E8" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:MeiCharacter a sg:Character ;
+    sg:id "mei" ; sg:label "Mei" ; sg:category "Character" ;
+    sg:width 136 ; sg:height 268 ; sg:walkSpeed 375 ;
+    sg:primaryColor "#3561D6" ; sg:accentColor "#9BE3C3" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
+    sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
+
+sg:KofiCharacter a sg:Character ;
+    sg:id "kofi" ; sg:label "Kofi" ; sg:category "Character" ;
+    sg:width 156 ; sg:height 302 ; sg:walkSpeed 365 ;
+    sg:primaryColor "#2F9E78" ; sg:accentColor "#FFD23F" ;
     sg:canPerform sg:WalkTo, sg:Say, sg:Work, sg:Sit, sg:Leave, sg:Knock, sg:PickUp, sg:PutDown, sg:Carry, sg:Give, sg:Kick, sg:Drink, sg:Read, sg:SwitchLamp, sg:Ride, sg:Pet, sg:Wave, sg:Talk, sg:Dance, sg:Jump ;
     sg:hasInteractionPoint sg:CharWavePoint, sg:CharTalkPoint, sg:CharGivePoint .
 
 sg:PipDog a sg:Animal ;
-    sg:id "pip_dog" ;
-    sg:label "Pip" ;
-    sg:category "Character" ;
-    sg:width 120 ;
-    sg:height 115 ;
-    sg:walkSpeed 440 ;
-    sg:primaryColor "#FF5A4F" ;
-    sg:accentColor "#FFD23F" ;
+    sg:id "pip_dog" ; sg:label "Pip" ; sg:category "Character" ;
+    sg:width 120 ; sg:height 115 ; sg:walkSpeed 440 ;
+    sg:primaryColor "#FF5A4F" ; sg:accentColor "#FFD23F" ;
     sg:canPerform sg:WalkTo, sg:Say, sg:Sit, sg:Jump, sg:Dance ;
     sg:hasInteractionPoint sg:AnimalPetPoint .
 
-# Shared Character Interaction Points
+sg:MochiCat a sg:Animal ;
+    sg:id "mochi_cat" ; sg:label "Mochi" ; sg:category "Character" ;
+    sg:width 106 ; sg:height 102 ; sg:walkSpeed 410 ;
+    sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ;
+    sg:canPerform sg:WalkTo, sg:Say, sg:Sit, sg:Jump, sg:Dance ;
+    sg:hasInteractionPoint sg:AnimalPetPoint .
+
+# Shared interaction points for characters and animals
+
 sg:CharWavePoint a sg:InteractionPoint ;
-    sg:id "wave_point" ;
-    sg:affordsAction sg:Wave ;
-    sg:standOffsetX -220 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:interactionRadius 420 .
+    sg:id "wave_point" ; sg:affordsAction sg:Wave ;
+    sg:standOffsetX -220 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 420 .
 
 sg:CharTalkPoint a sg:InteractionPoint ;
-    sg:id "talk_point" ;
-    sg:affordsAction sg:Talk ;
-    sg:standOffsetX -150 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:interactionRadius 260 .
+    sg:id "talk_point" ; sg:affordsAction sg:Talk ;
+    sg:standOffsetX -150 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 260 .
 
 sg:CharGivePoint a sg:InteractionPoint ;
-    sg:id "give_point" ;
-    sg:affordsAction sg:Give ;
-    sg:standOffsetX -120 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:handOffsetX 55 ;
-    sg:handOffsetY -140 ;
-    sg:interactionRadius 220 .
+    sg:id "give_point" ; sg:affordsAction sg:Give ;
+    sg:standOffsetX -120 ; sg:standOffsetY 0 ; sg:facing "right" ;
+    sg:handOffsetX 55 ; sg:handOffsetY -140 ; sg:interactionRadius 220 .
 
 sg:AnimalPetPoint a sg:InteractionPoint ;
-    sg:id "pet_point" ;
-    sg:affordsAction sg:Pet ;
-    sg:standOffsetX -105 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:handOffsetX 45 ;
-    sg:handOffsetY -75 ;
-    sg:interactionRadius 200 .
+    sg:id "pet_point" ; sg:affordsAction sg:Pet ;
+    sg:standOffsetX -105 ; sg:standOffsetY 0 ; sg:facing "right" ;
+    sg:handOffsetX 45 ; sg:handOffsetY -75 ; sg:interactionRadius 200 .
 
-# =============================================================================
-# Props covering all 15+ required interactions
-# =============================================================================
+# 40 props (interactive and scenic)
 
-# 1. Work at a desk + Put down on desk
 sg:DeskProp a sg:Prop ;
-    sg:id "desk" ;
-    sg:label "Desk" ;
-    sg:category "Prop" ;
-    sg:width 260 ;
-    sg:height 175 ;
-    sg:primaryColor "#2B45E8" ;
-    sg:accentColor "#E9EEF2" ;
+    sg:id "desk" ; sg:label "Desk" ; sg:category "Prop" ;
+    sg:width 260 ; sg:height 175 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#E9EEF2" ;
     sg:hasInteractionPoint sg:DeskWorkPoint, sg:DeskPutDownPoint .
 
 sg:DeskWorkPoint a sg:InteractionPoint ;
-    sg:id "desk_work" ;
-    sg:affordsAction sg:Work ;
-    sg:standOffsetX -135 ;
-    sg:standOffsetY 8 ;
-    sg:facing "right" ;
-    sg:handOffsetX 65 ;
-    sg:handOffsetY -115 ;
-    sg:interactionRadius 240 .
+    sg:id "desk_work" ; sg:affordsAction sg:Work ;
+    sg:standOffsetX -135 ; sg:standOffsetY 8 ; sg:facing "right" ;
+    sg:handOffsetX 65 ; sg:handOffsetY -115 ; sg:interactionRadius 240 .
 
 sg:DeskPutDownPoint a sg:InteractionPoint ;
-    sg:id "desk_put_down" ;
-    sg:affordsAction sg:PutDown ;
-    sg:standOffsetX -125 ;
-    sg:standOffsetY 10 ;
-    sg:facing "right" ;
-    sg:handOffsetX 55 ;
-    sg:handOffsetY -125 ;
-    sg:interactionRadius 220 .
+    sg:id "desk_put_down" ; sg:affordsAction sg:PutDown ;
+    sg:standOffsetX -125 ; sg:standOffsetY 10 ; sg:facing "right" ;
+    sg:handOffsetX 55 ; sg:handOffsetY -125 ; sg:interactionRadius 220 .
 
-# 2. Sit on a chair / sofa
 sg:ChairProp a sg:Prop ;
-    sg:id "chair" ;
-    sg:label "Chair" ;
-    sg:category "Prop" ;
-    sg:width 135 ;
-    sg:height 170 ;
-    sg:primaryColor "#FFD23F" ;
-    sg:accentColor "#17203A" ;
+    sg:id "chair" ; sg:label "Chair" ; sg:category "Prop" ;
+    sg:width 135 ; sg:height 170 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ;
     sg:hasInteractionPoint sg:ChairSitPoint .
 
 sg:ChairSitPoint a sg:InteractionPoint ;
-    sg:id "chair_sit" ;
-    sg:affordsAction sg:Sit ;
-    sg:standOffsetX 0 ;
-    sg:standOffsetY 6 ;
-    sg:seatOffsetX 0 ;
-    sg:seatOffsetY -68 ;
-    sg:facing "right" ;
-    sg:interactionRadius 190 .
+    sg:id "chair_sit" ; sg:affordsAction sg:Sit ;
+    sg:standOffsetX 0 ; sg:standOffsetY 6 ; sg:seatOffsetX 0 ; sg:seatOffsetY -68 ;
+    sg:facing "right" ; sg:interactionRadius 190 .
 
 sg:SofaProp a sg:Prop ;
-    sg:id "sofa" ;
-    sg:label "Sofa" ;
-    sg:category "Prop" ;
-    sg:width 300 ;
-    sg:height 175 ;
-    sg:primaryColor "#9BE3C3" ;
-    sg:accentColor "#17203A" ;
+    sg:id "sofa" ; sg:label "Sofa" ; sg:category "Prop" ;
+    sg:width 300 ; sg:height 175 ; sg:primaryColor "#9BE3C3" ; sg:accentColor "#17203A" ;
     sg:hasInteractionPoint sg:SofaSitPoint .
 
 sg:SofaSitPoint a sg:InteractionPoint ;
-    sg:id "sofa_sit" ;
-    sg:affordsAction sg:Sit ;
-    sg:standOffsetX -40 ;
-    sg:standOffsetY 8 ;
-    sg:seatOffsetX -40 ;
-    sg:seatOffsetY -68 ;
-    sg:facing "right" ;
-    sg:interactionRadius 240 .
+    sg:id "sofa_sit" ; sg:affordsAction sg:Sit ;
+    sg:standOffsetX -40 ; sg:standOffsetY 8 ; sg:seatOffsetX -40 ; sg:seatOffsetY -68 ;
+    sg:facing "right" ; sg:interactionRadius 240 .
 
-# 3 & 4. Open a door and leave + Knock on door
 sg:DoorProp a sg:Prop ;
-    sg:id "door" ;
-    sg:label "Door" ;
-    sg:category "Prop" ;
-    sg:width 170 ;
-    sg:height 330 ;
-    sg:primaryColor "#FF5A4F" ;
-    sg:accentColor "#FFD23F" ;
+    sg:id "door" ; sg:label "Door" ; sg:category "Prop" ;
+    sg:width 170 ; sg:height 330 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#FFD23F" ;
     sg:hasInteractionPoint sg:DoorLeavePoint, sg:DoorKnockPoint .
 
 sg:DoorLeavePoint a sg:InteractionPoint ;
-    sg:id "door_leave" ;
-    sg:affordsAction sg:Leave ;
-    sg:standOffsetX -95 ;
-    sg:standOffsetY 10 ;
-    sg:facing "right" ;
-    sg:interactionRadius 220 .
+    sg:id "door_leave" ; sg:affordsAction sg:Leave ;
+    sg:standOffsetX -95 ; sg:standOffsetY 10 ; sg:facing "right" ; sg:interactionRadius 220 .
 
 sg:DoorKnockPoint a sg:InteractionPoint ;
-    sg:id "door_knock" ;
-    sg:affordsAction sg:Knock ;
-    sg:standOffsetX -105 ;
-    sg:standOffsetY 10 ;
-    sg:facing "right" ;
-    sg:handOffsetX 60 ;
-    sg:handOffsetY -170 ;
-    sg:interactionRadius 220 .
+    sg:id "door_knock" ; sg:affordsAction sg:Knock ;
+    sg:standOffsetX -105 ; sg:standOffsetY 10 ; sg:facing "right" ;
+    sg:handOffsetX 60 ; sg:handOffsetY -170 ; sg:interactionRadius 220 .
 
-# 5 & 9. Pick up & Drink a cup
 sg:CupProp a sg:Prop ;
-    sg:id "cup" ;
-    sg:label "Mug" ;
-    sg:category "Prop" ;
-    sg:width 54 ;
-    sg:height 60 ;
-    sg:primaryColor "#FF5A4F" ;
-    sg:accentColor "#E9EEF2" ;
+    sg:id "cup" ; sg:label "Mug" ; sg:category "Prop" ;
+    sg:width 54 ; sg:height 60 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#E9EEF2" ;
     sg:hasInteractionPoint sg:CupPickUpPoint, sg:CupDrinkPoint .
 
 sg:CupPickUpPoint a sg:InteractionPoint ;
-    sg:id "cup_pick_up" ;
-    sg:affordsAction sg:PickUp ;
-    sg:standOffsetX -75 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:handOffsetX 40 ;
-    sg:handOffsetY -110 ;
-    sg:interactionRadius 170 .
+    sg:id "cup_pick_up" ; sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -75 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 170 .
 
 sg:CupDrinkPoint a sg:InteractionPoint ;
-    sg:id "cup_drink" ;
-    sg:affordsAction sg:Drink ;
-    sg:standOffsetX -75 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:handOffsetX 35 ;
-    sg:handOffsetY -195 ;
-    sg:interactionRadius 170 .
+    sg:id "cup_drink" ; sg:affordsAction sg:Drink ;
+    sg:standOffsetX -75 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 170 .
 
-# 10. Pick up & Read a book
 sg:BookProp a sg:Prop ;
-    sg:id "book" ;
-    sg:label "Book" ;
-    sg:category "Prop" ;
-    sg:width 76 ;
-    sg:height 62 ;
-    sg:primaryColor "#2B45E8" ;
-    sg:accentColor "#FFD23F" ;
+    sg:id "book" ; sg:label "Book" ; sg:category "Prop" ;
+    sg:width 76 ; sg:height 62 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#FFD23F" ;
     sg:hasInteractionPoint sg:BookReadPoint, sg:BookPickUpPoint .
 
 sg:BookReadPoint a sg:InteractionPoint ;
-    sg:id "book_read" ;
-    sg:affordsAction sg:Read ;
-    sg:standOffsetX -85 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:handOffsetX 45 ;
-    sg:handOffsetY -150 ;
-    sg:interactionRadius 180 .
+    sg:id "book_read" ; sg:affordsAction sg:Read ;
+    sg:standOffsetX -85 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 180 .
 
 sg:BookPickUpPoint a sg:InteractionPoint ;
-    sg:id "book_pick_up" ;
-    sg:affordsAction sg:PickUp ;
-    sg:standOffsetX -85 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:interactionRadius 180 .
+    sg:id "book_pick_up" ; sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -85 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 180 .
 
-# 8. Kick a ball
 sg:BallProp a sg:Prop ;
-    sg:id "ball" ;
-    sg:label "Ball" ;
-    sg:category "Prop" ;
-    sg:width 64 ;
-    sg:height 64 ;
-    sg:primaryColor "#FFD23F" ;
-    sg:accentColor "#FF5A4F" ;
+    sg:id "ball" ; sg:label "Ball" ; sg:category "Prop" ;
+    sg:width 64 ; sg:height 64 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#FF5A4F" ;
     sg:hasInteractionPoint sg:BallKickPoint, sg:BallPickUpPoint .
 
 sg:BallKickPoint a sg:InteractionPoint ;
-    sg:id "ball_kick" ;
-    sg:affordsAction sg:Kick ;
-    sg:standOffsetX -72 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:interactionRadius 180 .
+    sg:id "ball_kick" ; sg:affordsAction sg:Kick ;
+    sg:standOffsetX -72 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 180 .
 
 sg:BallPickUpPoint a sg:InteractionPoint ;
-    sg:id "ball_pick_up" ;
-    sg:affordsAction sg:PickUp ;
-    sg:standOffsetX -72 ;
-    sg:standOffsetY 0 ;
-    sg:facing "right" ;
-    sg:interactionRadius 180 .
+    sg:id "ball_pick_up" ; sg:affordsAction sg:PickUp ;
+    sg:standOffsetX -72 ; sg:standOffsetY 0 ; sg:facing "right" ; sg:interactionRadius 180 .
 
-# 11. Switch a lamp on or off
 sg:LampProp a sg:Prop ;
-    sg:id "lamp" ;
-    sg:label "Lamp" ;
-    sg:category "Prop" ;
-    sg:width 95 ;
-    sg:height 265 ;
-    sg:primaryColor "#FFD23F" ;
-    sg:accentColor "#17203A" ;
+    sg:id "lamp" ; sg:label "Lamp" ; sg:category "Prop" ;
+    sg:width 95 ; sg:height 265 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ;
     sg:hasInteractionPoint sg:LampSwitchPoint .
 
 sg:LampSwitchPoint a sg:InteractionPoint ;
-    sg:id "lamp_switch" ;
-    sg:affordsAction sg:SwitchLamp ;
-    sg:standOffsetX -95 ;
-    sg:standOffsetY 4 ;
-    sg:facing "right" ;
-    sg:handOffsetX 55 ;
-    sg:handOffsetY -165 ;
-    sg:interactionRadius 200 .
+    sg:id "lamp_switch" ; sg:affordsAction sg:SwitchLamp ;
+    sg:standOffsetX -95 ; sg:standOffsetY 4 ; sg:facing "right" ; sg:interactionRadius 200 .
 
-# 12. Ride a bike
 sg:BikeProp a sg:Prop ;
-    sg:id "bike" ;
-    sg:label "Bike" ;
-    sg:category "Prop" ;
-    sg:width 210 ;
-    sg:height 145 ;
-    sg:primaryColor "#FF5A4F" ;
-    sg:accentColor "#17203A" ;
+    sg:id "bike" ; sg:label "Bike" ; sg:category "Prop" ;
+    sg:width 210 ; sg:height 145 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#17203A" ;
     sg:hasInteractionPoint sg:BikeRidePoint .
 
 sg:BikeRidePoint a sg:InteractionPoint ;
-    sg:id "bike_ride" ;
-    sg:affordsAction sg:Ride ;
-    sg:standOffsetX 0 ;
-    sg:standOffsetY 0 ;
-    sg:seatOffsetX -10 ;
-    sg:seatOffsetY -95 ;
-    sg:facing "right" ;
-    sg:interactionRadius 210 .
+    sg:id "bike_ride" ; sg:affordsAction sg:Ride ;
+    sg:standOffsetX 0 ; sg:standOffsetY 0 ; sg:seatOffsetX -10 ; sg:seatOffsetY -95 ;
+    sg:facing "right" ; sg:interactionRadius 210 .
 
-# Airborne prop (sky bounds)
 sg:PaperBirdProp a sg:FlyingProp ;
-    sg:id "paper_bird" ;
-    sg:label "Paper Bird" ;
-    sg:category "FlyingProp" ;
-    sg:width 96 ;
-    sg:height 72 ;
-    sg:primaryColor "#E9EEF2" ;
-    sg:accentColor "#2B45E8" .
+    sg:id "paper_bird" ; sg:label "Paper Bird" ; sg:category "FlyingProp" ;
+    sg:width 96 ; sg:height 72 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#2B45E8" .
+
+sg:TableProp a sg:Prop ; sg:id "table" ; sg:label "Table" ; sg:category "Prop" ; sg:width 230 ; sg:height 150 ; sg:primaryColor "#C99A6B" ; sg:accentColor "#17203A" ; sg:hasInteractionPoint sg:DeskPutDownPoint .
+sg:BenchProp a sg:Prop ; sg:id "bench" ; sg:label "Park Bench" ; sg:category "Prop" ; sg:width 260 ; sg:height 135 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:SofaSitPoint .
+sg:BookshelfProp a sg:Prop ; sg:id "bookshelf" ; sg:label "Bookshelf" ; sg:category "Prop" ; sg:width 180 ; sg:height 300 ; sg:primaryColor "#5C6F94" ; sg:accentColor "#FF5A4F" ; sg:hasInteractionPoint sg:BookReadPoint .
+sg:PlantProp a sg:Prop ; sg:id "plant" ; sg:label "Potted Plant" ; sg:category "Prop" ; sg:width 96 ; sg:height 165 ; sg:primaryColor "#9BE3C3" ; sg:accentColor "#FF5A4F" .
+sg:TreeProp a sg:Prop ; sg:id "tree" ; sg:label "Paper Tree" ; sg:category "Prop" ; sg:width 220 ; sg:height 360 ; sg:primaryColor "#6FAF8E" ; sg:accentColor "#8C5A3C" .
+sg:ChalkboardProp a sg:Prop ; sg:id "chalkboard" ; sg:label "Chalkboard" ; sg:category "Prop" ; sg:width 280 ; sg:height 210 ; sg:primaryColor "#244A47" ; sg:accentColor "#E9EEF2" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:EaselProp a sg:Prop ; sg:id "easel" ; sg:label "Art Easel" ; sg:category "Prop" ; sg:width 140 ; sg:height 245 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#2B45E8" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:CoffeeMachineProp a sg:Prop ; sg:id "coffee_machine" ; sg:label "Espresso" ; sg:category "Prop" ; sg:width 105 ; sg:height 125 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#E9EEF2" ; sg:hasInteractionPoint sg:CupDrinkPoint .
+sg:TeapotProp a sg:Prop ; sg:id "teapot" ; sg:label "Teapot" ; sg:category "Prop" ; sg:width 82 ; sg:height 68 ; sg:primaryColor "#9BE3C3" ; sg:accentColor "#17203A" ; sg:hasInteractionPoint sg:CupDrinkPoint .
+sg:SandwichProp a sg:Prop ; sg:id "sandwich" ; sg:label "Sandwich" ; sg:category "Prop" ; sg:width 70 ; sg:height 52 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#9BE3C3" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:AppleProp a sg:Prop ; sg:id "apple" ; sg:label "Apple" ; sg:category "Prop" ; sg:width 50 ; sg:height 54 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#9BE3C3" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:BackpackProp a sg:Prop ; sg:id "backpack" ; sg:label "Backpack" ; sg:category "Prop" ; sg:width 84 ; sg:height 106 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:UmbrellaProp a sg:Prop ; sg:id "umbrella" ; sg:label "Umbrella" ; sg:category "Prop" ; sg:width 120 ; sg:height 150 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#E9EEF2" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:GuitarProp a sg:Prop ; sg:id "guitar" ; sg:label "Guitar" ; sg:category "Prop" ; sg:width 85 ; sg:height 180 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:TelescopeProp a sg:Prop ; sg:id "telescope" ; sg:label "Telescope" ; sg:category "Prop" ; sg:width 135 ; sg:height 210 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:GlobeProp a sg:Prop ; sg:id "globe" ; sg:label "Globe" ; sg:category "Prop" ; sg:width 90 ; sg:height 125 ; sg:primaryColor "#9BE3C3" ; sg:accentColor "#2B45E8" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:MicroscopeProp a sg:Prop ; sg:id "microscope" ; sg:label "Microscope" ; sg:category "Prop" ; sg:width 88 ; sg:height 132 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#2B45E8" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:ClockProp a sg:Prop ; sg:id "clock" ; sg:label "Wall Clock" ; sg:category "Prop" ; sg:width 95 ; sg:height 95 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#FF5A4F" .
+sg:MailboxProp a sg:Prop ; sg:id "mailbox" ; sg:label "Mailbox" ; sg:category "Prop" ; sg:width 92 ; sg:height 195 ; sg:primaryColor "#2B45E8" ; sg:accentColor "#FF5A4F" .
+sg:SignpostProp a sg:Prop ; sg:id "signpost" ; sg:label "Signpost" ; sg:category "Prop" ; sg:width 130 ; sg:height 240 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" .
+sg:TrashCanProp a sg:Prop ; sg:id "trash_can" ; sg:label "Paper Bin" ; sg:category "Prop" ; sg:width 82 ; sg:height 115 ; sg:primaryColor "#9BA8BE" ; sg:accentColor "#17203A" .
+sg:SkateboardProp a sg:Prop ; sg:id "skateboard" ; sg:label "Skateboard" ; sg:category "Prop" ; sg:width 130 ; sg:height 42 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:BikeRidePoint .
+sg:ScooterProp a sg:Prop ; sg:id "scooter" ; sg:label "Scooter" ; sg:category "Prop" ; sg:width 140 ; sg:height 145 ; sg:primaryColor "#9BE3C3" ; sg:accentColor "#17203A" ; sg:hasInteractionPoint sg:BikeRidePoint .
+sg:GiftBoxProp a sg:Prop ; sg:id "gift_box" ; sg:label "Gift Box" ; sg:category "Prop" ; sg:width 88 ; sg:height 88 ; sg:primaryColor "#FF5A4F" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:TrophyProp a sg:Prop ; sg:id "trophy" ; sg:label "Trophy" ; sg:category "Prop" ; sg:width 76 ; sg:height 110 ; sg:primaryColor "#FFD23F" ; sg:accentColor "#17203A" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:CameraProp a sg:Prop ; sg:id "camera" ; sg:label "Camera" ; sg:category "Prop" ; sg:width 76 ; sg:height 60 ; sg:primaryColor "#17203A" ; sg:accentColor "#FFD23F" ; sg:hasInteractionPoint sg:CupPickUpPoint .
+sg:MicrophoneStandProp a sg:Prop ; sg:id "mic_stand" ; sg:label "Stage Mic" ; sg:category "Prop" ; sg:width 75 ; sg:height 235 ; sg:primaryColor "#17203A" ; sg:accentColor "#FF5A4F" ; sg:hasInteractionPoint sg:DeskWorkPoint .
+sg:RocketModelProp a sg:Prop ; sg:id "rocket_model" ; sg:label "Paper Rocket" ; sg:category "Prop" ; sg:width 92 ; sg:height 190 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#FF5A4F" .
+sg:PaperPlaneProp a sg:FlyingProp ; sg:id "paper_plane" ; sg:label "Paper Plane" ; sg:category "FlyingProp" ; sg:width 104 ; sg:height 54 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#FF5A4F" .
+sg:CloudProp a sg:FlyingProp ; sg:id "paper_cloud" ; sg:label "Paper Cloud" ; sg:category "FlyingProp" ; sg:width 175 ; sg:height 92 ; sg:primaryColor "#E9EEF2" ; sg:accentColor "#9BE3C3" .

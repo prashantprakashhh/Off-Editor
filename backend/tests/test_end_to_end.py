@@ -75,6 +75,11 @@ def test_rules_bundle_has_15_plus_working_interactions():
     assert not missing, f"Missing required KG interactions: {missing}"
     assert len(interaction_actions) >= 15
 
+    # Verify full Phase 5 art set counts: 10 characters, 15 settings, 40 props
+    assert len(bundle["characters"]) >= 10, f"Expected >=10 characters, got {len(bundle['characters'])}"
+    assert len(bundle["settings"]) >= 15, f"Expected >=15 settings, got {len(bundle['settings'])}"
+    assert len(bundle["props"]) >= 40, f"Expected >=40 props, got {len(bundle['props'])}"
+
     # Verify walkTo and say are combinable (separate channels)
     actions_by_id = {a["id"]: a for a in bundle["actions"]}
     assert actions_by_id["walkTo"]["channel"] == "body"

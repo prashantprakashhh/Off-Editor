@@ -1,9 +1,16 @@
 /**
  * Single project store with built-in undo/redo, localStorage autosave,
- * and JSON project save/load. Fixes v1 Bug #2 and Bug #8.
+ * scene management, story ribbon operations, and JSON project/pack save & load.
  */
 import { createStarterProject, validateProject } from '../engine/schema';
-import type { Actor, AspectFormat, Beat, Project, Vec2 } from '../engine/types';
+import type {
+  Actor,
+  AspectFormat,
+  Beat,
+  Project,
+  SceneTransition,
+  Vec2,
+} from '../engine/types';
 
 export const AUTOSAVE_KEY = 'spritegraph_studio_v2_project';
 const MAX_HISTORY = 100;
@@ -12,9 +19,11 @@ export interface StoreState {
   project: Project;
   activeSceneIndex: number;
   selectedActorId: string | null;
+  selectedBeatId: string | null;
   past: Project[];
   future: Project[];
   savedAt: number | null;
+  isFirstLaunch: boolean;
 }
 
 type Listener = (state: StoreState) => void;
@@ -30,14 +39,17 @@ export class ProjectStore {
 
   constructor(storage?: Storage | null) {
     this.storage = storage !== undefined ? storage : (typeof window !== 'undefined' ? window.localStorage : null);
-    const initial = this.loadAutosave() ?? createStarterProject();
+    const loaded = this.loadAutosave();
+    const initial = loaded ?? createStarterProject();
     this.state = {
       project: initial,
       activeSceneIndex: 0,
-      selectedActorId: initial.scenes[0]?.actors.find((a) => a.assetId === 'mia')?.id ?? initial.scenes[0]?.actors[0]?.id ?? null,
+      selectedActorId: null,
+      selectedBeatId: null,
       past: [],
       future: [],
-      savedAt: null,
+      savedAt: loaded ? Date.now() : null,
+      isFirstLaunch: !loaded,
     };
   }
 
@@ -75,7 +87,6 @@ export class ProjectStore {
     }
   }
 
-  /** Commit a project mutation onto the undo stack and autosave. */
   commit(mutator: (draft: Project) => void, recordHistory = true): void {
     const prev = cloneProject(this.state.project);
     const next = cloneProject(this.state.project);
@@ -86,12 +97,12 @@ export class ProjectStore {
       project: next,
       past,
       future: recordHistory ? [] : this.state.future,
+      isFirstLaunch: false,
     };
     this.persist();
     this.emit();
   }
 
-  /** Live preview update during drag (does not push undo stack until commitDrag). */
   previewMoveActor(actorId: string, foot: Vec2): void {
     const next = cloneProject(this.state.project);
     const scene = next.scenes[this.state.activeSceneIndex];
@@ -102,10 +113,9 @@ export class ProjectStore {
     this.emit();
   }
 
-  /** Push a pre-drag snapshot onto undo stack and autosave after drag ends. */
   commitDragSnapshot(beforeDragProject: Project): void {
     const past = [...this.state.past.slice(-(MAX_HISTORY - 1)), beforeDragProject];
-    this.state = { ...this.state, past, future: [] };
+    this.state = { ...this.state, past, future: [], isFirstLaunch: false };
     this.persist();
     this.emit();
   }
@@ -113,6 +123,18 @@ export class ProjectStore {
   selectActor(actorId: string | null): void {
     if (this.state.selectedActorId === actorId) return;
     this.state = { ...this.state, selectedActorId: actorId };
+    this.emit();
+  }
+
+  selectBeat(beatId: string | null): void {
+    if (this.state.selectedBeatId === beatId) return;
+    this.state = { ...this.state, selectedBeatId: beatId };
+    this.emit();
+  }
+
+  setActiveSceneIndex(idx: number): void {
+    const clamped = Math.max(0, Math.min(this.state.project.scenes.length - 1, idx));
+    this.state = { ...this.state, activeSceneIndex: clamped, selectedActorId: null, selectedBeatId: null };
     this.emit();
   }
 
@@ -129,7 +151,8 @@ export class ProjectStore {
     const prev = this.state.past[this.state.past.length - 1];
     const past = this.state.past.slice(0, -1);
     const future = [cloneProject(this.state.project), ...this.state.future.slice(0, MAX_HISTORY - 1)];
-    this.state = { ...this.state, project: prev, past, future };
+    const activeSceneIndex = Math.min(this.state.activeSceneIndex, prev.scenes.length - 1);
+    this.state = { ...this.state, project: prev, activeSceneIndex, past, future };
     this.persist();
     this.emit();
   }
@@ -138,7 +161,8 @@ export class ProjectStore {
     if (this.state.future.length === 0) return;
     const [next, ...rest] = this.state.future;
     const past = [...this.state.past.slice(-(MAX_HISTORY - 1)), cloneProject(this.state.project)];
-    this.state = { ...this.state, project: next, past, future: rest };
+    const activeSceneIndex = Math.min(this.state.activeSceneIndex, next.scenes.length - 1);
+    this.state = { ...this.state, project: next, activeSceneIndex, past, future: rest };
     this.persist();
     this.emit();
   }
@@ -165,12 +189,88 @@ export class ProjectStore {
     this.commit((p) => {
       p.scenes[this.state.activeSceneIndex].beats.push(beat);
     });
+    this.selectBeat(beat.id);
+  }
+
+  addBeats(beats: Beat[]): void {
+    if (beats.length === 0) return;
+    this.commit((p) => {
+      p.scenes[this.state.activeSceneIndex].beats.push(...beats);
+    });
+    this.selectBeat(beats[beats.length - 1].id);
+  }
+
+  updateBeat(beatId: string, patch: Partial<Beat>): void {
+    this.commit((p) => {
+      const sc = p.scenes[this.state.activeSceneIndex];
+      const idx = sc.beats.findIndex((b) => b.id === beatId);
+      if (idx >= 0) {
+        sc.beats[idx] = { ...sc.beats[idx], ...patch };
+      }
+    });
   }
 
   removeBeat(beatId: string): void {
     this.commit((p) => {
       const sc = p.scenes[this.state.activeSceneIndex];
       sc.beats = sc.beats.filter((b) => b.id !== beatId);
+    });
+    if (this.state.selectedBeatId === beatId) {
+      this.selectBeat(null);
+    }
+  }
+
+  reorderBeats(fromIndex: number, toIndex: number): void {
+    if (fromIndex === toIndex) return;
+    this.commit((p) => {
+      const beats = p.scenes[this.state.activeSceneIndex].beats;
+      if (fromIndex < 0 || fromIndex >= beats.length || toIndex < 0 || toIndex >= beats.length) return;
+      const [moved] = beats.splice(fromIndex, 1);
+      beats.splice(toIndex, 0, moved);
+    });
+  }
+
+  toggleBeatWithPrevious(beatId: string): void {
+    this.commit((p) => {
+      const beats = p.scenes[this.state.activeSceneIndex].beats;
+      const idx = beats.findIndex((b) => b.id === beatId);
+      if (idx <= 0) return;
+      beats[idx] = {
+        ...beats[idx],
+        with: beats[idx].with === 'previous' ? undefined : 'previous',
+      };
+    });
+  }
+
+  addScene(settingId = 'park'): void {
+    this.commit((p) => {
+      const prevScene = p.scenes[this.state.activeSceneIndex];
+      const copiedActors = prevScene
+        ? prevScene.actors.filter((a) => a.assetId === 'mia' || a.assetId === 'sam').map((a) => ({ ...a, foot: { ...a.foot } }))
+        : [{ id: `mia_${Date.now()}`, assetId: 'mia', name: 'Mia', foot: { x: 420, y: 920 }, size: 1 }];
+      p.scenes.push({
+        id: `scene_${Date.now().toString(36)}`,
+        setting: settingId,
+        timeOfDay: 0.6,
+        transition: 'pageTurn',
+        actors: copiedActors,
+        beats: [],
+      });
+    });
+    this.setActiveSceneIndex(this.state.project.scenes.length - 1);
+  }
+
+  removeScene(index: number): void {
+    if (this.state.project.scenes.length <= 1) return;
+    this.commit((p) => {
+      p.scenes.splice(index, 1);
+    });
+    this.setActiveSceneIndex(Math.max(0, index - 1));
+  }
+
+  setSceneTransition(transition: SceneTransition): void {
+    this.commit((p) => {
+      p.scenes[this.state.activeSceneIndex].transition = transition;
     });
   }
 
@@ -186,33 +286,48 @@ export class ProjectStore {
     });
   }
 
+  setMusic(musicId: string | null): void {
+    this.commit((p) => {
+      p.music = musicId;
+    });
+  }
+
   setSetting(settingId: string): void {
     this.commit((p) => {
       p.scenes[this.state.activeSceneIndex].setting = settingId;
     });
   }
 
-  setTimeOfDay(timeOfDay: number): void {
+  setTimeOfDay(timeOfDay: number, recordHistory = true): void {
+    const clamped = Math.max(0, Math.min(1, Number(timeOfDay.toFixed(3))));
+    if (recordHistory) {
+      this.commit((p) => {
+        p.scenes[this.state.activeSceneIndex].timeOfDay = clamped;
+      });
+    } else {
+      const next = cloneProject(this.state.project);
+      next.scenes[this.state.activeSceneIndex].timeOfDay = clamped;
+      this.state = { ...this.state, project: next };
+      this.emit();
+    }
+  }
+
+  applyProject(project: Project): void {
+    const validated = validateProject(project);
     this.commit((p) => {
-      p.scenes[this.state.activeSceneIndex].timeOfDay = Math.max(0, Math.min(1, timeOfDay));
+      Object.assign(p, validated);
     });
+    this.state = { ...this.state, activeSceneIndex: 0, selectedActorId: null, selectedBeatId: null };
+    this.emit();
   }
 
   resetStarter(): void {
-    const starter = createStarterProject();
-    this.commit((p) => {
-      Object.assign(p, starter);
-    });
-    this.selectActor(starter.scenes[0].actors.find((a) => a.assetId === 'mia')?.id ?? null);
+    this.applyProject(createStarterProject());
   }
 
   loadFromJson(jsonText: string): void {
     const parsed = validateProject(JSON.parse(jsonText));
-    this.commit((p) => {
-      Object.assign(p, parsed);
-    });
-    this.state = { ...this.state, activeSceneIndex: 0 };
-    this.emit();
+    this.applyProject(parsed);
   }
 
   exportToJson(): string {
